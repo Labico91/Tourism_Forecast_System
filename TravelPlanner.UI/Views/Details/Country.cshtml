@@ -16,13 +16,13 @@
                          style="height: 1.1em; width: auto; object-fit: cover; border: 3px solid white;" />
                     @Model.Name
                 </h1>
-                <p class="text-secondary fs-5 mb-0">Ülke genelindeki turistik bölgelerin potansiyellerini keşfedin.</p>
+                <p class="text-secondary fs-5 mb-0">Ülkenin turistik yerleri hakkında istatistiklerden faydalanın.</p>
             </div>
             <div class="col-md-4 text-end mt-4 mt-md-0">
                 <div class="card shadow border-0 bg-white" style="border-radius: 15px;">
                     <div class="card-body p-4">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="text-muted fw-bold mb-0 text-uppercase tracking-wide">Güncel Kur Paritesi</h6>
+                            <h6 class="text-muted fw-bold mb-0 text-uppercase tracking-wide">Güncel Kur</h6>
                             <span class="badge bg-primary text-white">EUR / @ViewBag.Currency</span>
                         </div>
                         <h2 class="mb-3 text-dark fw-bolder">
@@ -78,7 +78,7 @@
                                 @if (metric != null)
                                 {
                                     <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <span class="text-secondary"><i class="fa-solid fa-users fa-fw me-1"></i> Turist Hacmi</span>
+                                        <span class="text-secondary"><i class="fa-solid fa-users fa-fw me-1"></i> Turist Yoğunluğu</span>
                                         <span class="fw-bold text-dark">@(metric.TouristCount?.ToString("N0") ?? "-")</span>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -117,7 +117,7 @@
     <div class="card shadow-sm border-0" style="border-radius: 15px;">
         <div class="card-header bg-white pt-4 pb-0 border-bottom-0 d-flex align-items-center">
             <i class="fa-solid fa-chart-area fs-4 text-primary me-2"></i>
-            <h3 class="fw-bold mb-0">Demografik Büyüme Trendi</h3>
+            <h3 class="fw-bold mb-0">Ülkenin Zamana Bağlı Demografik Değişimi</h3>
         </div>
         <div class="card-body p-4">
             <canvas id="populationChart" style="max-height: 400px;"></canvas>

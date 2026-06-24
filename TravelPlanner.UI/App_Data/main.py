@@ -9,7 +9,7 @@ from sqlalchemy import create_engine, text
 
 from statsmodels.tsa.arima.model import ARIMA
 from sklearn.preprocessing import MinMaxScaler
-
+from sklearn.metrics import mean_absolute_error, mean_squared_error #MAE-RMSE hesaplamak için
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
@@ -68,6 +68,42 @@ def run_ai_engine(ts_data, months_to_predict):
     lstm_forecast = scaler.inverse_transform(np.array(lstm_pred_scaled).reshape(-1, 1)).flatten()
     return arima_forecast + lstm_forecast
 
+def evaluate_model_performance(ts_data):
+  # verinin %80'i eğitim , %20'si test verisi olarak kullanılmaktadır.
+
+  # veri sayısı oldukça azsa değerlendirme yapma
+  if len(ts_data) < 12:
+      return None
+
+  train_size = int(len(ts_data) * 0.8)
+  train_data = ts_data[:train_size]
+  test_data = ts_data[train_size:]
+  #test verisi yoksa değerlendirme yapma
+  if len(test_data) == 0:
+      return None
+  
+  #model sadece eğitim verisiyle çalışır
+  predictions = run_ai_engine(train_data, len(test_data))   
+
+  #MAE
+  mae = mean_absolute_error(test_data, predictions)
+
+  #RMSE
+  rmse = np.sqrt(mean_squared_error(test_data, predictions))
+
+  #MAPE
+  #Sıfıra bölme hatasını önlemek için sıfır olamayan değerleri seçmeliyiz
+  non_zero_mask = test_data !=0
+
+  if np.any(non_zero_mask):
+     mape = np.mean(np.abs((test_data[non_zero_mask] - predictions[non_zero_mask]) / test_data[non_zero_mask] )) * 100
+  else:
+   mape = None
+  return { "MAE": round(mae, 2),
+           "RMSE": round(rmse, 2),
+           "MAPE": round(mape, 2) if mape is not None else None
+         }
+
 def process_city_metrics(city_id, country_id, metric_type, months_to_predict=6):
     col_name = "tourist_count" if metric_type == "TouristCount" else "avg_accommodation_price"
     
@@ -79,6 +115,16 @@ def process_city_metrics(city_id, country_id, metric_type, months_to_predict=6):
         return 
         
     ts_data = df['val'].values.astype('float64')
+
+    #model başarımı ölçümü
+    performance = evaluate_model_performance(ts_data)
+    if performance is not None:
+       print( f"Model Basari | Sehir ID: {city_id} | Metrik: {metric_type}|"
+              f"MAE: {performance['MAE']} | "
+              f"RMSE: {performance['RMSE']} | "
+              f"MAPE: {performance['MAPE']}%"
+            )
+    #gelecek 6 ay için tahmin üret
     final_forecast = run_ai_engine(ts_data, months_to_predict)
     
     last_date = df['date_recorded'].iloc[-1]
@@ -113,6 +159,17 @@ def process_country_metrics(country_id, metric_type, steps_to_predict=6):
         return
         
     ts_data = df['val'].values.astype('float64')
+    #Model basarımı
+    performance = evaluate_model_performance(ts_data)
+
+    if performance is not None:
+     print(
+          f"Model Basari | Ulke ID: {country_id} | Metrik: {metric_type} |"
+          f"MAE: {performance['MAE']} |"
+          f"RMSE: {performance['RMSE']} |"
+          f"MAPE: {performance['MAPE']}%"
+          ) 
+    #Gelecek 6 ay için tahmin
     final_forecast = run_ai_engine(ts_data, steps_to_predict)
     
     last_date = df['date_recorded'].iloc[-1]

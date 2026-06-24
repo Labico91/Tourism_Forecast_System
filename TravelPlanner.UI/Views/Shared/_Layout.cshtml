@@ -5,7 +5,7 @@
 
     string mainTitle = ViewData["Title"] is null ? "" : ((string)(ViewData["Title"] ?? "")).Trim();
     if (mainTitle != "") mainTitle += " | ";
-    mainTitle += "Seyahat Asistanı";
+    mainTitle += "Turizm Tahmin Sistemi";
 }
 
 <!DOCTYPE html>
@@ -182,7 +182,7 @@
                     <div class="bg-white bg-opacity-10 text-white rounded p-2 me-2 d-flex align-items-center justify-content-center" style="backdrop-filter: blur(5px);">
                         <i class="fa-solid fa-earth-americas fs-5" style="color: #bd1919 !important"></i>
                     </div>
-                    <span class="navbar-brand-text fs-4">Seyahat Asistanı</span>
+                    <span class="navbar-brand-text fs-4">Turizm Tahmin Sistemi</span>
                 </a>
 
                 <button class="navbar-toggler border-0 shadow-none bg-white bg-opacity-25" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -244,10 +244,10 @@
                         <div class="bg-primary bg-opacity-10 text-primary rounded p-2 me-2 d-flex align-items-center justify-content-center">
                             <i class="fa-solid fa-earth-americas fs-5"></i>
                         </div>
-                        <span class="fs-4 fw-bolder text-dark">Seyahat Asistanı</span>
+                        <span class="fs-4 fw-bolder text-dark">Turizm Tahmin Sistemi</span>
                     </div>
                     <p class="text-muted pe-lg-5 lh-lg fs-6">
-                        Yapay zeka modelleri ile desteklenen platformumuz sayesinde turizm verilerini analiz edin, geleceğin rotalarını bugünden keşfedin ve seyahat bütçenizi en iyi şekilde optimize edin.
+                        Yapay zeka modelleri ile desteklenen platformumuz sayesinde turizm verilerini analiz edin, gelecek öngörüsü yapın ve bütçenizi daha iyi bir şekilde hazırlayın.
                     </p>
                 </div>
 
@@ -256,22 +256,11 @@
                     <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
                         <li><a href="/" class="footer-link fw-medium"><i class="fa-solid fa-angle-right fa-sm me-2 text-primary"></i>Ana Sayfa</a></li>
                         <li><a href="/forecast" class="footer-link fw-medium"><i class="fa-solid fa-angle-right fa-sm me-2 text-primary"></i>Yapay Zeka Tahminleri</a></li>
-                        <li><a href="/#destinasyonlar" class="footer-link fw-medium"><i class="fa-solid fa-angle-right fa-sm me-2 text-primary"></i>Popüler Rotalar</a></li>
+                        <li><a href="/#destinasyonlar" class="footer-link fw-medium"><i class="fa-solid fa-angle-right fa-sm me-2 text-primary"></i>Rotalar</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-4 col-md-12 text-lg-end">
-                    <h5 class="fw-bold text-dark mb-4">Bizi Takip Edin</h5>
-                    <div class="d-flex justify-content-lg-end gap-3 mb-4">
-                        <a href="#" class="social-icon"><i class="fa-brands fa-github fs-5"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in fs-5"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-x-twitter fs-5"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram fs-5"></i></a>
-                    </div>
-                    <p class="text-muted small mb-0 fw-medium">
-                        &copy; @DateTime.Now.Year - Seyahat Asistanı. Tüm hakları saklıdır.
-                    </p>
-                </div>
+                
             </div>
         </div>
     </footer>

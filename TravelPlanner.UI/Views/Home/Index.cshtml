@@ -17,8 +17,8 @@
     </div>
 
     <div style="z-index: 99999;" class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center text-center z-3 px-3">
-        <h1 class="display-3 fw-bolder mb-4 text-white drop-shadow">Hayalinizdeki Rotayı Keşfedin</h1>
-        <p class="lead fs-4 mb-5 text-light w-75 mx-auto drop-shadow-sm">Tatil planınızı şansa bırakmayın. Dünyanın dört bir yanındaki en iyi destinasyonları, en uygun zamanlarda keşfetmeniz için rehberiniz burada.</p>
+        <h1 class="display-3 fw-bolder mb-4 text-white drop-shadow">Sizce Hangisi Olmalı?</h1>
+        <p class="lead fs-4 mb-5 text-light w-75 mx-auto drop-shadow-sm"> Bütçenize uygun ve en ideal yerleri keşfetmeye başlayın.<p>
         <div class="d-flex justify-content-center gap-3">
             <a href="#destinasyonlar" class="btn btn-primary btn-lg px-5 rounded-pill fw-bold shadow-lg bg-gradient border-0">Kataloğu İncele <i class="fa-solid fa-arrow-down ms-2"></i></a>
         </div>
@@ -37,15 +37,8 @@
         <div class="col-md-4">
             <div class="card border-0 bg-light h-100 p-4 shadow-sm hover-lift" style="border-radius: 1.5rem;">
                 <div class="display-4 text-success mb-3"><i class="fa-solid fa-wallet"></i></div>
-                <h4 class="fw-bold text-dark">Bütçe Optimizasyonu</h4>
-                <p class="text-secondary mb-0">Gideceğiniz ülkedeki konaklama maliyeti trendlerini önceden görün, tatilinizi en uygun bütçeyle planlayın.</p>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-0 bg-light h-100 p-4 shadow-sm hover-lift" style="border-radius: 1.5rem;">
-                <div class="display-4 text-danger mb-3"><i class="fa-solid fa-compass"></i></div>
-                <h4 class="fw-bold text-dark">Kişiselleştirilmiş Keşif</h4>
-                <p class="text-secondary mb-0">Gizli kalmış rotaları, popülerleşen tatil bölgelerini ve size en uygun alternatifleri saniyeler içinde süzün.</p>
+                <h4 class="fw-bold text-dark">Bütçe Dostu</h4>
+                <p class="text-secondary mb-0">Ulaşım ve çeşitli harcamalar için olmasa da barınma fiyatları açısından güvenilir bir yardımcı</p>
             </div>
         </div>
     </div>
@@ -53,33 +46,68 @@
 
 <div id="destinasyonlar" class="container mb-5 pb-4">
     <div class="d-flex justify-content-between align-items-center mb-5">
-        <h2 class="fw-bold text-dark mb-0"><i class="fa-solid fa-fire text-warning me-2"></i> Öne Çıkan Destinasyonlar</h2>
+        <h2 class="fw-bold text-dark mb-0"><i class="fa-solid fa-fire text-warning me-2"></i> Ülkelerimiz</h2>
     </div>
 
     <div class="row g-4">
         @if (popularCountries.Any())
         {
-            var colors = new[] { "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)", "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)", "linear-gradient(135deg, #00b09b 0%, #96c93d 100%)" };
+            var colors = new[]
+            {
+            "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
+            "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)",
+            "linear-gradient(135deg, #00b09b 0%, #96c93d 100%)",
+            "linear-gradient(135deg, #373B44 0%, #4286f4 100%)"
+        };
+
+            var countryDescriptions = new Dictionary<string, string>
+        {
+            { "TR", "Tarihi, doğal güzellikleri ve kültürel zenginlikleriyle keşfedilmeyi bekliyor." },
+            { "NO", "Fiyortları, kuzey ışıkları ve doğal manzaralarıyla eşsiz bir deneyim sunuyor." },
+            { "ES", "Güneşi, sahilleri, tarihi şehirleri ve Akdeniz kültürüyle öne çıkıyor." },
+            { "RU", "Geniş ve çeşitli coğrafyası, tarihi yapıları ve kültürel mirasıyla dikkat çekiyor." }
+        };
+
             int i = 0;
 
             foreach (var country in popularCountries)
             {
+                var code = country.Code.ToUpper();
+                var cardColor = colors[i % colors.Length];
+
                 <div class="col-md-6 col-lg-3">
                     <div class="card h-100 border-0 shadow-sm destination-card" style="border-radius: 1.5rem; overflow: hidden;">
-                        <div class="text-white p-4 d-flex flex-column justify-content-center position-relative" style="background: @colors[i % colors.Length]; min-height: 180px;">
-                            <img src="/images/flags/@(country.Code.ToLower()).jpg" class="position-absolute top-0 end-0 opacity-25 w-50 h-100" style="object-fit: cover; mask-image: linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0)); -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0));" alt="">
+
+                        <div class="text-white p-4 d-flex flex-column justify-content-center position-relative"
+                             style="background: @(cardColor); min-height: 180px;">
+
+                            <img src="/images/flags/@(country.Code.ToLower()).jpg"
+                                 class="position-absolute top-0 end-0 opacity-25 w-50 h-100"
+                                 style="object-fit: cover;"
+                                 alt="">
+
                             <div class="position-relative z-1">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <h2 class="fw-bolder mb-0">@country.Name</h2>
                                 </div>
-                                <p class="text-white-75 mb-0 fs-6">Unutulmaz anılar biriktireceğiniz muhteşem bir macera sizi bekliyor.</p>
+
+                                <p class="text-white-75 mb-0 fs-6">
+                                    @(countryDescriptions.ContainsKey(code)
+                                        ? countryDescriptions[code]
+                                        : "Keşfedilmeyi bekleyen özel bir destinasyon.")
+                                </p>
                             </div>
                         </div>
+
                         <div class="card-body p-4 bg-white d-flex align-items-center">
-                            <a href="/country/@country.Code.ToLower()" class="btn btn-outline-primary w-100 rounded-pill fw-bold py-2">Hemen Keşfet <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                            <a href="/country/@country.Code.ToLower()" class="btn btn-outline-primary w-100 rounded-pill fw-bold py-2">
+                                Hemen Keşfet <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </a>
                         </div>
+
                     </div>
                 </div>
+
                 i++;
             }
         }
@@ -97,8 +125,8 @@
     <div class="card border-0 shadow-lg text-white text-center position-relative overflow-hidden" style="border-radius: 2rem; background: linear-gradient(45deg, #ff6b6b, #c0392b);">
         <div class="position-absolute top-50 start-50 translate-middle w-100 h-100" style="background: url('/images/page/circle-pattern.svg') repeat;"></div>
         <div class="card-body p-5 position-relative z-1">
-            <h2 class="fw-bolder display-6 mb-3 drop-shadow">Dünyayı Keşfetmek İçin Beklemeyin!</h2>
-            <p class="fs-4 fw-light mb-0 drop-shadow-sm">O doğru zamanı, sizin için biz bulalım.</p>
+            <h2 class="fw-bolder display-6 mb-3 drop-shadow">Keşfetmek İçin Beklemeyin!</h2>
+            <p class="fs-4 fw-light mb-0 drop-shadow-sm">O doğru zamanı birlikte bulalım)</p>
         </div>
     </div>
 </div>
